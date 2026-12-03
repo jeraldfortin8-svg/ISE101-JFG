@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import AnnouncementCard from './AnnouncementCard';
+import SectionHeading from './SectionHeading';
 
 type AnnouncementItem = {
   id: string;
@@ -39,52 +40,69 @@ export default function AnnouncementPanel() {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.heading}>Campus Announcements</Text>
-      <Text style={styles.counter}>Unread announcements: {unreadCount}</Text>
-      <Text style={styles.status}>Status: {isReady ? 'Ready for updates' : 'Syncing updates...'}</Text>
-
-      <ScrollView style={styles.list} contentContainerStyle={styles.listContent}>
-        {announcements.map((announcement) => (
-          <AnnouncementCard
-            key={announcement.id}
-            title={announcement.title}
-            category={announcement.category}
-            read={announcement.read}
-            onMarkRead={() => handleMarkRead(announcement.id)}
+    <FlatList
+      style={styles.list}
+      contentContainerStyle={styles.listContent}
+      data={announcements}
+      keyExtractor={(item) => item.id}
+      ListHeaderComponent={
+        <View>
+          <SectionHeading
+            title="Campus Connect"
+            subtitle="Your campus updates, all in one place."
           />
-        ))}
-      </ScrollView>
-    </View>
+          <View style={styles.panelHeader}>
+            <Text style={styles.heading}>Campus Announcements</Text>
+            <Text style={styles.counter}>Unread announcements: {unreadCount}</Text>
+            <Text style={styles.status}>
+              Status: {isReady ? 'Ready for updates' : 'Syncing updates...'}
+            </Text>
+          </View>
+        </View>
+      }
+      renderItem={({ item }) => (
+        <AnnouncementCard
+          title={item.title}
+          category={item.category}
+          read={item.read}
+          onMarkRead={() => handleMarkRead(item.id)}
+        />
+      )}
+      showsVerticalScrollIndicator={false}
+    />
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  list: {
+    flex: 1,
+  },
+  listContent: {
     width: '100%',
-    marginTop: 20,
+    maxWidth: 680,
+    alignSelf: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 32,
+    paddingBottom: 32,
+  },
+  panelHeader: {
+    paddingTop: 4,
+    paddingBottom: 16,
   },
   heading: {
     fontSize: 22,
     fontWeight: '700',
     color: '#0F172A',
-    marginBottom: 8,
+    marginBottom: 10,
   },
   counter: {
     fontSize: 15,
     fontWeight: '600',
     color: '#2563EB',
-    marginBottom: 4,
+    marginBottom: 6,
   },
   status: {
     fontSize: 13,
     color: '#475569',
-    marginBottom: 12,
-  },
-  list: {
-    width: '100%',
-  },
-  listContent: {
-    paddingBottom: 12,
   },
 });

@@ -21,8 +21,14 @@ export default function AnnouncementCard({
 
       <Pressable
         accessibilityRole="button"
+        accessibilityLabel={`Mark ${title} as ${read ? 'unread' : 'read'}`}
+        accessibilityHint="Updates this announcement's read status."
         onPress={onMarkRead}
-        style={[styles.button, read && styles.buttonSecondary]}
+        style={({ pressed }) => [
+          styles.button,
+          read && styles.buttonSecondary,
+          pressed && styles.buttonPressed,
+        ]}
       >
         <Text style={styles.buttonText}>{read ? 'Mark as Unread' : 'Mark as Read'}</Text>
       </Pressable>
@@ -63,12 +69,17 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: '#2563EB',
     borderRadius: 8,
-    paddingVertical: 10,
+    minHeight: 44,
+    paddingVertical: 12,
     paddingHorizontal: 12,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   buttonSecondary: {
     backgroundColor: '#475569',
+  },
+  buttonPressed: {
+    opacity: 0.75,
   },
   buttonText: {
     color: '#FFFFFF',
