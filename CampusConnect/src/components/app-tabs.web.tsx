@@ -18,7 +18,7 @@ import { ThemedView } from './themed-view';
 export default function AppTabs() {
   return (
     <Tabs>
-      <TabSlot style={{ height: '100%' }} />
+      <TabSlot style={styles.tabSlot} />
       <TabList asChild>
         <CustomTabList>
           <TabTrigger name="home" href="/" asChild>
@@ -26,6 +26,9 @@ export default function AppTabs() {
           </TabTrigger>
           <TabTrigger name="explore" href="/explore" asChild>
             <TabButton>Explore</TabButton>
+          </TabTrigger>
+          <TabTrigger name="announcements" href="/announcements" asChild>
+            <TabButton>Announcements</TabButton>
           </TabTrigger>
         </CustomTabList>
       </TabList>
@@ -57,7 +60,7 @@ export function CustomTabList(props: TabListProps) {
     <View {...props} style={styles.tabListContainer}>
       <ThemedView type="backgroundElement" style={styles.innerContainer}>
         <ThemedText type="smallBold" style={styles.brandText}>
-          Expo Starter
+          Campus Connect
         </ThemedText>
 
         {props.children}
@@ -78,13 +81,20 @@ export function CustomTabList(props: TabListProps) {
 }
 
 const styles = StyleSheet.create({
+  tabSlot: {
+    height: '100%',
+    paddingTop: 72,
+  },
   tabListContainer: {
     position: 'absolute',
+    top: 0,
+    left: 0,
     width: '100%',
     padding: Spacing.three,
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
+    zIndex: 1,
   },
   innerContainer: {
     paddingVertical: Spacing.two,

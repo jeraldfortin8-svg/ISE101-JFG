@@ -1,6 +1,8 @@
+import { Link } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 type AnnouncementCardProps = {
+  id: string;
   title: string;
   category: string;
   read: boolean;
@@ -8,6 +10,7 @@ type AnnouncementCardProps = {
 };
 
 export default function AnnouncementCard({
+  id,
   title,
   category,
   read,
@@ -18,6 +21,16 @@ export default function AnnouncementCard({
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.category}>Category: {category}</Text>
       <Text style={styles.status}>Status: {read ? 'Read' : 'Unread'}</Text>
+
+      <Link href={{ pathname: '/announcements/[id]', params: { id } }} asChild>
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={`View details for ${title}`}
+          style={({ pressed }) => [styles.detailsLink, pressed && styles.buttonPressed]}
+        >
+          <Text style={styles.detailsLinkText}>View details</Text>
+        </Pressable>
+      </Link>
 
       <Pressable
         accessibilityRole="button"
@@ -64,7 +77,19 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#334155',
     marginTop: 6,
-    marginBottom: 12,
+    marginBottom: 8,
+  },
+  detailsLink: {
+    alignSelf: 'flex-start',
+    justifyContent: 'center',
+    minHeight: 44,
+    paddingVertical: 10,
+    paddingHorizontal: 4,
+    marginBottom: 8,
+  },
+  detailsLinkText: {
+    color: '#174A7E',
+    fontWeight: '600',
   },
   button: {
     backgroundColor: '#2563EB',

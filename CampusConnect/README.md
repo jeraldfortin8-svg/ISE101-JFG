@@ -54,3 +54,16 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## Campus Connect navigation
+
+The app keeps its existing Expo Router tabs and adds Announcements as a primary destination. The Announcements tab
+contains a nested Stack: its list opens `/announcements/[id]`, and the Stack provides Back navigation to the list.
+Announcement IDs are checked against the sample data; missing or unknown IDs show a not-found message.
+
+Tabs suit the app's small set of frequently used areas, while a Stack suits moving from an announcement list to its
+details. A Drawer could organize secondary destinations such as help or settings, but is unnecessary for the current
+navigation and has not been added.
+
+The existing `campusconnect` app scheme supports route-based development links. Production universal/app links still
+require domain association and platform build configuration.

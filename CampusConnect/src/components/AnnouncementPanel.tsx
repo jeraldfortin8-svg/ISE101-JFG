@@ -1,24 +1,19 @@
 import { useEffect, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 
+import { sampleAnnouncements } from '../services/announcementUtils';
+import type { Announcement } from '../types/announcement';
 import AnnouncementCard from './AnnouncementCard';
 import SectionHeading from './SectionHeading';
 
-type AnnouncementItem = {
-  id: string;
-  title: string;
-  category: string;
-  read: boolean;
+type AnnouncementPanelProps = {
+  showIntro?: boolean;
 };
 
-const initialAnnouncements: AnnouncementItem[] = [
-  { id: 'ANN-001', title: 'Enrollment Reminder', category: 'Academic', read: false },
-  { id: 'ANN-002', title: 'Sports Festival Announcement', category: 'Events', read: false },
-  { id: 'ANN-003', title: 'Campus Clean-up Drive', category: 'Community', read: true },
-];
-
-export default function AnnouncementPanel() {
-  const [announcements, setAnnouncements] = useState<AnnouncementItem[]>(initialAnnouncements);
+export default function AnnouncementPanel({ showIntro = true }: AnnouncementPanelProps) {
+  const [announcements, setAnnouncements] = useState<Announcement[]>(() =>
+    sampleAnnouncements.map((announcement) => ({ ...announcement }))
+  );
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
@@ -47,10 +42,12 @@ export default function AnnouncementPanel() {
       keyExtractor={(item) => item.id}
       ListHeaderComponent={
         <View>
-          <SectionHeading
-            title="Campus Connect"
-            subtitle="Your campus updates, all in one place."
-          />
+          {showIntro && (
+            <SectionHeading
+              title="Campus Connect"
+              subtitle="Your campus updates, all in one place."
+            />
+          )}
           <View style={styles.panelHeader}>
             <Text style={styles.heading}>Campus Announcements</Text>
             <Text style={styles.counter}>Unread announcements: {unreadCount}</Text>
@@ -62,6 +59,7 @@ export default function AnnouncementPanel() {
       }
       renderItem={({ item }) => (
         <AnnouncementCard
+          id={item.id}
           title={item.title}
           category={item.category}
           read={item.read}
